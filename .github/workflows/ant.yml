@@ -17,6 +17,7 @@ on:
 permissions:
   id-token: write
   attestations: write
+  checks: write
   contents: write
   packages: write
 
