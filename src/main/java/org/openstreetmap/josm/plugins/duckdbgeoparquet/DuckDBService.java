@@ -31,9 +31,21 @@ public final class DuckDBService {
     private static final Pattern SAFE_EXTENSION_NAME = Pattern.compile("^[a-z0-9_]+$");
     private static final DuckDBService INSTANCE = new DuckDBService();
 
+    public enum ConsentDecision {
+        INSTALL_ONCE,
+        ALWAYS_ALLOW,
+        DENY
+    }
+
+    @FunctionalInterface
+    public interface ExtensionConsentPrompt {
+        ConsentDecision ask(String extensionName, Path targetDirectory);
+    }
+
     private final DuckDBDriver driver = new DuckDBDriver();
     private volatile Path defaultExtensionDirectory;
     private volatile Boolean autoInstallOverride;
+    private volatile ExtensionConsentPrompt consentPrompt;
 
     private DuckDBService() {
     }
@@ -54,6 +66,10 @@ public final class DuckDBService {
         this.defaultExtensionDirectory = extensionDirectory;
     }
 
+    public void setConsentPrompt(ExtensionConsentPrompt consentPrompt) {
+        this.consentPrompt = consentPrompt;
+    }
+
     public Path resolveExtensionDirectory() {
         if (autoInstallOverride != null) {
             return defaultExtensionDirectory;
@@ -69,7 +85,7 @@ public final class DuckDBService {
         if (autoInstallOverride != null) {
             return autoInstallOverride;
         }
-        return Config.getPref().getBoolean(PREF_AUTO_INSTALL, true);
+        return Config.getPref().getBoolean(PREF_AUTO_INSTALL, false);
     }
 
     public int getMaxFeatures() {
@@ -137,11 +153,18 @@ public final class DuckDBService {
                 return;
             } catch (SQLException loadError) {
                 if (!isAutoInstallEnabled()) {
-                    throw new SQLException(
-                        "DuckDB extension '" + extensionName + "' is not installed and auto-install is disabled. "
-                            + "Install it in JOSM Preferences -> DuckDB / GeoParquet.",
-                        loadError
-                    );
+                    ConsentDecision decision = consentPrompt != null
+                        ? consentPrompt.ask(extensionName, resolveExtensionDirectory())
+                        : ConsentDecision.DENY;
+                    if (decision == ConsentDecision.ALWAYS_ALLOW && autoInstallOverride == null) {
+                        Config.getPref().putBoolean(PREF_AUTO_INSTALL, true);
+                    } else if (decision != ConsentDecision.INSTALL_ONCE) {
+                        throw new SQLException(
+                            "DuckDB extension '" + extensionName + "' is not installed and auto-install is disabled. "
+                                + "Install it in JOSM Preferences -> DuckDB / GeoParquet.",
+                            loadError
+                        );
+                    }
                 }
             }
             stmt.execute("INSTALL " + extensionName);
