@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="duckdb-geoparquet" default="dist" basedir=".">
+    <property name="plugin.src.dir" value="src/main/java"/>
+    <property name="plugin.test.dir" location="src/test/java"/>
+    <property name="plugin.resources.dir" value="src/main/resources"/>
+
+    <property name="commit.message" value="Update duckdb-geoparquet plugin"/>
+    <property name="plugin.main.version" value="19044"/>
+    <property name="plugin.minimum.java.version" value="17"/>
+    <property name="java.lang.version" value="17"/>
+
+    <property name="plugin.author" value="Polyglot"/>
+    <property name="plugin.class" value="org.openstreetmap.josm.plugins.duckdbgeoparquet.DuckDBGeoParquetPlugin"/>
+    <property name="plugin.description" value="Provides DuckDB JDBC, spatial/httpfs extension management, and GeoParquet file import for JOSM and other plugins"/>
+    <property name="plugin.icon" value="images/duckdb-geoparquet.svg"/>
+    <property name="plugin.link" value="https://github.com/PolyglotOpenstreetmap/josm-duckdb-geoparquet"/>
+    <property name="plugin.canloadatruntime" value="true"/>
+
+    <!-- ** include targets that all plugins have in common ** -->
+    <import file="../build-common.xml"/>
+
+    <target name="pre-compile" depends="fetch_dependencies">
+        <!-- include fetch_dependencies task to fetch org.duckdb:duckdb_jdbc from pom.xml -->
+    </target>
+</project>

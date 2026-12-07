@@ -28,14 +28,16 @@ A reusable [JOSM](https://josm.openstreetmap.de/) plugin that bundles **DuckDB J
 
 ## Building
 
-Requires JDK 17+ and Maven 3.9+:
+This plugin follows the standard JOSM plugin Ant + Maven layout (`build.xml` importing `../build-common.xml` and `pom.xml` inheriting `org.openstreetmap.josm.plugins:plugin-root`):
 
 ```bash
-bash scripts/install-josm.sh
+# Inside a standard josm/plugins/duckdb-geoparquet checkout:
+nice ant clean dist
+# Or with Maven (from the josm plugins parent):
 nice mvn clean verify
 ```
 
-The shaded plugin JAR is written to `target/duckdb-geoparquet.jar`. Copy it into `~/.local/share/JOSM/plugins/` and restart JOSM to test locally.
+The built plugin JAR is `duckdb-geoparquet.jar`. Copy it into `~/.local/share/JOSM/plugins/` and restart JOSM to test locally.
 
 ## License
 
