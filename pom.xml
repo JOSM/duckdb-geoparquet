@@ -11,7 +11,7 @@
   <artifactId>duckdb-geoparquet</artifactId>
   <version>1.0-SNAPSHOT</version>
 
-  <name>JOSM DuckDB GeoParquet Plugin</name>
+  <name>duckdb-geoparquet</name>
   <description>Provides DuckDB JDBC, spatial/httpfs extension management, and GeoParquet file import for JOSM and other plugins</description>
   <url>https://github.com/JOSM/duckdb-geoparquet</url>
 
