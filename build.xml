@@ -13,7 +13,7 @@
     <property name="plugin.class" value="org.openstreetmap.josm.plugins.duckdbgeoparquet.DuckDBGeoParquetPlugin"/>
     <property name="plugin.description" value="Provides DuckDB JDBC, spatial/httpfs extension management, and GeoParquet file import for JOSM and other plugins"/>
     <property name="plugin.icon" value="images/duckdb-geoparquet.svg"/>
-    <property name="plugin.link" value="https://github.com/PolyglotOpenstreetmap/duckdb-geoparquet"/>
+    <property name="plugin.link" value="https://github.com/JOSM/duckdb-geoparquet"/>
     <property name="plugin.canloadatruntime" value="true"/>
 
     <!-- ** include targets that all plugins have in common ** -->

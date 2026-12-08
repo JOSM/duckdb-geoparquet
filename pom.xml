@@ -13,7 +13,7 @@
 
   <name>JOSM DuckDB GeoParquet Plugin</name>
   <description>Provides DuckDB JDBC, spatial/httpfs extension management, and GeoParquet file import for JOSM and other plugins</description>
-  <url>https://github.com/PolyglotOpenstreetmap/duckdb-geoparquet</url>
+  <url>https://github.com/JOSM/duckdb-geoparquet</url>
 
   <licenses>
     <license>
@@ -39,7 +39,7 @@
     <plugin.class>org.openstreetmap.josm.plugins.duckdbgeoparquet.DuckDBGeoParquetPlugin</plugin.class>
     <plugin.description>Provides DuckDB JDBC, spatial/httpfs extension management, and GeoParquet file import for JOSM and other plugins</plugin.description>
     <plugin.icon>images/duckdb-geoparquet.svg</plugin.icon>
-    <plugin.link>https://github.com/PolyglotOpenstreetmap/duckdb-geoparquet</plugin.link>
+    <plugin.link>https://github.com/JOSM/duckdb-geoparquet</plugin.link>
     <plugin.canloadatruntime>true</plugin.canloadatruntime>
     <duckdb.version>1.2.2.0</duckdb.version>
   </properties>
